@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jewellery OS · C&amp;D Global</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side"><div class="brand"><b>J</b><span>Jewellery OS</span></div><nav class="nav" id="nav"></nav></aside>
+  <div class="scrim" data-act="menu"></div>
+  <div class="main">
+    <div class="top">
+      <button class="ib" data-act="menu" aria-label="Menu"><i data-lucide="panel-left"></i></button>
+      <div class="gs"><i data-lucide="search"></i><input id="gs" placeholder="Search customers, items, invoices" data-inp="gsearch" autocomplete="off"><div id="gsp"></div></div>
+      <div class="sp"></div>
+      <span class="demo" id="dbstatus">C&amp;D Global · Live DB</span>
+      <select class="sel" id="branch" data-chg="branch" aria-label="Branch"></select>
+      <div class="rel"><button class="ib" data-act="skin" aria-label="Change colours"><i data-lucide="palette"></i></button><div id="sp"></div></div>
+      <div class="rel"><button class="ib" data-act="notif" aria-label="Alerts"><i data-lucide="bell"></i><span class="dot" id="ndot"></span></button><div id="np"></div></div>
+      <select class="sel" id="role" data-chg="role" aria-label="View as role">
+        <option value="owner">Owner</option><option value="cashier">Cashier</option><option value="inventory">Inventory manager</option><option value="agent">Collection agent</option><option value="customer">Customer website</option>
+      </select>
+    </div>
+    <main class="content"><div class="wrap" id="view"></div></main>
+    <nav class="bnav" id="bnav"></nav>
+  </div>
+</div>
+<div class="portal" id="portal"><header class="ptop" id="ptop"></header><main class="content"><div class="wrap" id="pview"></div></main><div id="pbar" class="pbar"></div></div>
+<div class="ov" id="mov"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="ov dr" id="dov"><div class="drawer" id="drawer"></div></div>
+<div class="toasts" id="toasts"></div>
+<div id="printarea" aria-hidden="true"></div>
+
+<script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

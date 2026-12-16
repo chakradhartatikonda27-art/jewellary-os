@@ -1,0 +1,15 @@
+{
+  "name": "kalepalli-jewellers-os",
+  "version": "1.0.0",
+  "description": "Jewellery OS by C&D Global - Full-stack Jewellery Shop ERP, CRM, POS & Customer Storefront",
+  "main": "server.js",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "C&D Global",
+  "license": "PROPRIETARY"
+}
