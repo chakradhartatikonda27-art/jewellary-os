@@ -10,7 +10,9 @@ const { addSseClient } = require('./src/events');
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const UPLOAD_DIR = path.join(__dirname, 'data', 'uploads');
+const UPLOAD_DIR = process.env.VERCEL
+  ? '/tmp/jewellery-os-data/uploads'
+  : path.join(__dirname, 'data', 'uploads');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -82,6 +84,11 @@ const server = http.createServer(async (req, res) => {
   const pathname = url.pathname;
 
   if (pathname === '/api/events' && req.method === 'GET') {
+    if (process.env.VERCEL) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end('{"ok":true,"sse":false}');
+      return;
+    }
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
