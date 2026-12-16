@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="sbg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#f9f3e4"/>
+      <stop offset="65%" stop-color="#eadbbd"/>
+      <stop offset="100%" stop-color="#d4bf96"/>
+    </radialGradient>
+    <linearGradient id="ag" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#dce2e6"/>
+      <stop offset="70%" stop-color="#8f9aa1"/>
+      <stop offset="100%" stop-color="#eef2f5"/>
+    </linearGradient>
+    <radialGradient id="flame" cx="50%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="#fff8d6"/>
+      <stop offset="50%" stop-color="#f4b942"/>
+      <stop offset="100%" stop-color="#d96b18"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#sbg)"/>
+  <rect x="26" y="26" width="548" height="548" fill="none" stroke="#0e3b32" stroke-opacity="0.22" stroke-width="1"/>
+  <ellipse cx="300" cy="465" rx="190" ry="30" fill="#5e4b2a" opacity="0.22"/>
+  <!-- Silver Pooja Thali -->
+  <ellipse cx="300" cy="442" rx="175" ry="38" fill="url(#ag)" stroke="#758087" stroke-width="2"/>
+  <ellipse cx="300" cy="436" rx="145" ry="26" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2"/>
+  <!-- Pedestal Diya Stem -->
+  <path d="M270 432 C275 390 290 365 290 315 L310 315 C310 365 325 390 330 432 Z" fill="url(#ag)" stroke="#6f7b82" stroke-width="1.5"/>
+  <ellipse cx="300" cy="432" rx="44" ry="11" fill="url(#ag)" stroke="#6f7b82"/>
+  <!-- Diya Oil Bowl -->
+  <path d="M225 288 Q300 338 375 288 Q340 272 300 276 Q260 272 225 288 Z" fill="url(#ag)" stroke="#6f7b82" stroke-width="2"/>
+  <ellipse cx="300" cy="286" rx="52" ry="11" fill="#c79e4f" opacity="0.5"/>
+  <!-- Nakshi Back Arch (Prabhavali) -->
+  <path d="M250 282 C245 190 275 150 300 138 C325 150 355 190 350 282" fill="none" stroke="url(#ag)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="300" cy="134" r="10" fill="url(#ag)" stroke="#6f7b82"/>
+  <!-- Glowing Flame -->
+  <path d="M300 218 C316 244 316 272 300 280 C284 272 284 244 300 218 Z" fill="url(#flame)"/>
+  <circle cx="300" cy="252" r="34" fill="#f4b942" opacity="0.18"/>
+</svg>

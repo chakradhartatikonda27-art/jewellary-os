@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e3b32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Kalepalli Jewellers — Gold | Diamond | Platinum</title>
+<link rel="icon" type="image/png" href="./assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body data-cur="home">
+<div class="demo">Interactive storefront demo · Sample weights, rates, offers &amp; scheme terms for client review</div>
+<div class="ticker" aria-label="Today's gold and silver rates"><div class="ticker-track" id="tick"></div></div>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#/home">
+      <img src="./assets/logo.png" alt="Kalepalli Jewellers logo">
+      <span>
+        <span class="nm">KALEPALLI</span>
+        <span class="sub">JEWELLERS</span>
+      </span>
+    </a>
+
+    <nav class="main" id="nav" aria-label="Primary navigation">
+      <a href="#/home">Home</a>
+      <div class="dd">
+        <a href="#/shop" data-f="all">Collections <span class="car">▾</span></a>
+        <div class="ddm">
+          <a href="#/shop" data-f="gold">Gold</a>
+          <a href="#/shop" data-f="diamond">Diamond</a>
+          <a href="#/shop" data-f="silver">Silver</a>
+          <a href="#/shop" data-f="platinum">Platinum</a>
+          <a href="#/shop" data-f="bridal">Bridal</a>
+        </div>
+      </div>
+      <a href="#/rates">Gold Rate</a>
+      <a href="#/schemes">Schemes</a>
+      <a href="#/story">Our Story</a>
+      <a href="#/visit">Visit Us</a>
+      <a href="#/account" class="only-m">My Account</a>
+    </nav>
+
+    <div class="icons">
+      <button class="ic" id="bSearch" aria-label="Search jewellery">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="ic" id="bWish" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <span class="badge" id="wC"></span>
+      </button>
+      <button class="ic hide-m" id="bCart" aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="cC"></span>
+      </button>
+      <a class="ic hide-m" href="#/account" aria-label="My account">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </a>
+      <button class="ic menu-btn" id="bMenu" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="phead" id="phead" hidden>
+    <div class="wrap">
+      <div class="crumb"><a href="#/home">Home</a> / <span id="phC"></span></div>
+      <h1 id="phT"></h1>
+      <p id="phS"></p>
+    </div>
+  </div>
+
+  <!-- HERO CAROUSEL -->
+  <div class="hero" aria-roledescription="carousel" data-p="home">
+    <div class="slides" id="slides">
+      <div class="slide s1">
+        <div class="wrap">
+          <div>
+            <span class="eyebrow">A 100-year legacy of craftsmanship</span>
+            <h1>Heritage in <em>every</em> detail</h1>
+            <p>Gold, diamond, platinum and silver — handcrafted in Rajamahendravaram for the moments that become heirlooms.</p>
+            <div class="cta">
+              <a class="btn btn-gold" href="#/shop">Shop the collection</a>
+              <a class="btn btn-line" href="#/visit">Book a store visit</a>
+            </div>
+          </div>
+          <div class="hero-img">
+            <img src="./assets/hero-kundan.jpg" alt="Peacock Lakshmi kundan necklace">
+          </div>
+        </div>
+      </div>
+
+      <div class="slide s2">
+        <div class="wrap">
+          <div>
+            <span class="eyebrow">Wedding season offer</span>
+            <h1>The bridal trousseau, <em>beautifully</em> priced</h1>
+            <p>Special savings on value addition for 22K gold jewellery, plus assured benefits on certified diamond and uncut kundan sets.</p>
+            <div class="cta">
+              <a class="btn btn-gold" href="#/shop" data-f="bridal">Explore bridal</a>
+              <a class="btn btn-line" href="#/visit">Enquire now</a>
+            </div>
+            <small>*Sample offer for demo. Final terms confirmed at the showroom.</small>
+          </div>
+          <div class="offer-card">
+            <div class="lbl">Up to</div>
+            <div class="big">50<sup>%</sup></div>
+            <div class="lbl">off on value addition*</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide s3">
+        <div class="wrap">
+          <div>
+            <span class="eyebrow">Kalepalli Swarna Nidhi</span>
+            <h1>Save a little <em>every month</em>, own gold with ease</h1>
+            <p>Join our gold savings scheme from ₹2,000 a month and redeem for the jewellery you love — with a special bonus at maturity.</p>
+            <div class="cta">
+              <a class="btn btn-green" href="#/schemes">View gold schemes</a>
+            </div>
+            <small>*Sample scheme terms for demo.</small>
+          </div>
+          <div class="offer-card">
+            <div class="lbl">Pay</div>
+            <div class="big">11</div>
+            <div class="lbl">months · 12th month bonus*</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-nav" id="heroNav">
+      <button class="arr" id="prev" aria-label="Previous slide">‹</button>
+      <span id="dots" style="display:flex;gap:8px"></span>
+      <button class="arr" id="next" aria-label="Next slide">›</button>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="trust" data-p="home story">
+    <div class="wrap">
+      <div><b>100 Years</b><span>of trusted craftsmanship</span></div>
+      <div><b>BIS Hallmarked</b><span>916 HUID gold jewellery</span></div>
+      <div><b>Certified Diamonds</b><span>IGI / GIA with every purchase</span></div>
+      <div><b>Transparent Pricing</b><span>live rate, clear billing</span></div>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <section id="collections" data-p="home">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">Shop by category</span>
+        <h2>Our Collections</h2>
+        <div class="orn">Kj</div>
+      </div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <!-- RATES & PRICE ESTIMATOR -->
+  <section class="rates" id="rates" data-p="home rates">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Live at the showroom</span>
+        <h2>Today's Gold &amp; Silver Rate</h2>
+        <div class="dt" id="rateDate">Updated 16.12.2026 · Rajamahendravaram · per gram</div>
+        <div class="rate-grid">
+          <div class="rate"><span class="k">22K GOLD</span><div class="v" id="r22"></div><div class="u">INR / gram</div></div>
+          <div class="rate"><span class="k">18K GOLD</span><div class="v" id="r18"></div><div class="u">INR / gram</div></div>
+          <div class="rate"><span class="k" style="background:#d9dedb">SILVER</span><div class="v" id="rS"></div><div class="u">INR / gram</div></div>
+        </div>
+        <a class="btn btn-line home-only" href="#/rates" style="margin-top:22px">Open price estimator</a>
+      </div>
+
+      <div class="calc">
+        <h3>Price Estimator</h3>
+        <p class="s">Know your approximate price before you visit.</p>
+        <div class="row2">
+          <div>
+            <label for="cM">Metal</label>
+            <select id="cM">
+              <option value="22">22K Gold</option>
+              <option value="18">18K Gold</option>
+              <option value="S">Silver</option>
+            </select>
+          </div>
+          <div>
+            <label for="cW">Weight (grams)</label>
+            <input id="cW" type="number" min="0" step="0.1" value="10">
+          </div>
+        </div>
+        <label for="cV">Value addition: <span id="cVv">12</span>%</label>
+        <input id="cV" type="range" min="4" max="25" value="12">
+        <div style="margin-top:12px">
+          <div class="out"><span>Metal value</span><span id="o1"></span></div>
+          <div class="out"><span>Value addition</span><span id="o2"></span></div>
+          <div class="out"><span>GST (3%)</span><span id="o3"></span></div>
+          <div class="out t"><span>Estimate</span><span id="o4"></span></div>
+        </div>
+        <p class="fine">Indicative only. Final price depends on design, stones and the rate on the day of billing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED / CATALOG -->
+  <section id="shop" data-p="home shop">
+    <div class="wrap">
+      <div class="sec-h" id="shopH">
+        <span class="eyebrow">Handpicked for you</span>
+        <h2>Featured Jewellery</h2>
+        <p>Prices update automatically with today's gold rate.</p>
+        <div class="orn">Kj</div>
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div class="grid" id="grid"></div>
+      <div id="viewAll" style="text-align:center;margin-top:34px">
+        <a class="btn btn-green" href="#/shop" data-f="all">View all jewellery</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER STRIP -->
+  <section class="strip" data-p="rates">
+    <div class="wrap">
+      <a href="#/visit">
+        <span class="eyebrow">Old gold exchange</span>
+        <h3>Exchange old gold, get full value</h3>
+        <p>Transparent purity testing in front of you.</p>
+        <u>Know more</u>
+      </a>
+      <a href="#/shop" data-f="diamond">
+        <span class="eyebrow">Diamond festival</span>
+        <h3>Special price per carat*</h3>
+        <p>On certified diamond necklaces and vaddanams.</p>
+        <u>Shop diamonds</u>
+      </a>
+      <a href="#/visit">
+        <span class="eyebrow">Custom orders</span>
+        <h3>Your design, our karigars</h3>
+        <p>Bespoke bridal sets made to order.</p>
+        <u>Talk to us</u>
+      </a>
+    </div>
+  </section>
+
+  <!-- TEASER -->
+  <section class="teaser" data-p="home">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Gold savings schemes</span>
+        <h2>Save monthly from <span class="num">₹2,000</span>. Redeem for the jewellery you love.</h2>
+      </div>
+      <a class="btn btn-gold" href="#/schemes">Explore schemes</a>
+    </div>
+  </section>
+
+  <!-- SCHEMES -->
+  <section class="schemes" id="schemes" data-p="schemes">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">Gold savings schemes</span>
+        <h2>Plan today, celebrate tomorrow</h2>
+        <p>Simple monthly plans that make your next jewellery purchase easier.</p>
+        <div class="orn">Kj</div>
+      </div>
+      <div class="sch">
+        <div class="plans">
+          <div class="plan f">
+            <span class="pop">Most popular</span>
+            <div class="nm">Swarna Nidhi</div>
+            <div class="tl">11-month value plan</div>
+            <ul>
+              <li>Pay a fixed amount for 11 months</li>
+              <li>Bonus equal to up to one instalment at maturity*</li>
+              <li>Redeem on any gold or diamond jewellery</li>
+              <li>Pay in store, by UPI or online</li>
+            </ul>
+            <button class="btn btn-gold" data-enq="Swarna Nidhi scheme">Join now</button>
+          </div>
+          <div class="plan">
+            <div class="nm">Swarna Vriddhi</div>
+            <div class="tl">Gold-weight accumulation plan</div>
+            <ul>
+              <li>Each instalment is booked as gold weight at that day's rate</li>
+              <li>Protection from rising gold prices</li>
+              <li>Zero value addition up to a set limit*</li>
+              <li>Ideal for wedding planning</li>
+            </ul>
+            <button class="btn btn-green" data-enq="Swarna Vriddhi scheme">Enquire</button>
+          </div>
+          <div class="steps">
+            <div class="step"><b>1</b>Choose a plan &amp; monthly amount</div>
+            <div class="step"><b>2</b>Pay every month, track in the app</div>
+            <div class="step"><b>3</b>Receive your maturity bonus</div>
+            <div class="step"><b>4</b>Redeem for jewellery in store</div>
+          </div>
+        </div>
+
+        <div class="calc" style="border:1px solid #cfe2d3;border-top:3px solid var(--gold)">
+          <h3>Scheme Calculator</h3>
+          <p class="s">Swarna Nidhi · 11 months</p>
+          <label for="sA">Monthly instalment</label>
+          <div class="amt" id="sAv"></div>
+          <input id="sA" type="range" min="2000" max="50000" step="1000" value="5000">
+          <div style="margin-top:14px">
+            <div class="out"><span>You pay (11 months)</span><span id="s1"></span></div>
+            <div class="out"><span>Maturity bonus*</span><span id="s2"></span></div>
+            <div class="out t"><span>Jewellery value</span><span id="s3"></span></div>
+            <div class="out" style="border:0"><span>≈ 22K gold at today's rate</span><span id="s4"></span></div>
+          </div>
+          <button class="btn btn-green" style="width:100%;margin-top:10px" data-enq="Swarna Nidhi scheme">Start this plan</button>
+          <p class="fine">*Sample scheme terms for demo purposes. Actual schemes and benefits as per store policy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story" data-p="story">
+    <div class="wrap">
+      <div class="pic">
+        <img src="./assets/karigar-story.jpg" alt="Master karigar crafting 22K gold jewellery" loading="lazy">
+        <div class="yr">1926<small>Est. Rajamahendravaram</small></div>
+      </div>
+      <div>
+        <span class="eyebrow">Four generations of trust</span>
+        <h2>Crafted along the Godavari for a hundred years</h2>
+        <p>Founded on Main Road, Rajamahendravaram, Kalepalli Jewellers has been part of Coastal Andhra's weddings, naming ceremonies and auspicious milestones for a century.</p>
+        <p>Every piece passes through our master karigars' benches for finish, comfort and purity — backed by BIS 916 hallmarking, HUID traceability and transparent billing.</p>
+        <blockquote>"We measure our work not by the weight of gold sold, but by the families who return across generations."</blockquote>
+        <a class="btn btn-green" href="#/visit">Visit our showroom</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section data-p="home story">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">Words from our patrons</span>
+        <h2>Trusted Across Generations</h2>
+        <div class="orn">Kj</div>
+      </div>
+      <div class="rev-top">
+        <span class="stars" aria-label="4.9 out of 5 stars">★★★★★</span>
+        <span><b>4.9 / 5</b> across 1,400+ showroom visits · Rajamahendravaram</span>
+      </div>
+      <div class="revs" id="revs"></div>
+    </div>
+  </section>
+
+  <!-- SOCIAL GALLERY -->
+  <section class="social" data-p="home">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">@kalepallijewellers</span>
+        <h2>From Our Bridal &amp; Heritage Trunk</h2>
+        <p>New arrivals, wedding stories and festive showcases from our showroom.</p>
+      </div>
+      <div class="ig" id="ig"></div>
+      <div class="soc">
+        <a href="#/visit"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>Instagram</a>
+        <a href="#/visit"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp Concierge</a>
+        <a href="#/schemes"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Swarna Nidhi App</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT US -->
+  <section class="visit" id="visit" data-p="visit">
+    <div class="wrap">
+      <div class="vinfo">
+        <span class="eyebrow">Visit the showroom</span>
+        <h2>Rajamahendravaram Flagship</h2>
+        <div class="vrow">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><b>Showroom Address</b>Main Road, Near Kotipalli Bus Stand, Rajamahendravaram, Andhra Pradesh 533101</div>
+        </div>
+        <div class="vrow">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><b>Showroom Hours</b>Monday – Sunday · 10:30 AM to 8:30 PM (Open all days)</div>
+        </div>
+        <div class="vrow">
+          <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.4 2.1L9.1 10.8a16 16 0 0 0 4.1 4.1l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          <div><b>Concierge &amp; Video Shopping</b>+91 883 244 1926 · concierge@kalepallijewellers.demo</div>
+        </div>
+        <div class="vbtns">
+          <a class="btn btn-green" href="https://maps.google.com/?q=Rajamahendravaram+Main+Road" target="_blank" rel="noopener">Get directions</a>
+          <button class="btn btn-gold" id="bVideoCall">Request video call</button>
+        </div>
+      </div>
+
+      <form class="form" id="visitForm">
+        <h3>Book a Store Visit / Enquiry</h3>
+        <div class="row2">
+          <div class="f"><label for="vN">Your Name</label><input id="vN" required placeholder="e.g. Srinivas Rao"></div>
+          <div class="f"><label for="vP">Phone / WhatsApp</label><input id="vP" type="tel" required placeholder="+91 98480 00000"></div>
+        </div>
+        <div class="row2">
+          <div class="f">
+            <label for="vT">Looking for</label>
+            <select id="vT">
+              <option>Bridal Trousseau Consultation</option>
+              <option>Gold &amp; Diamond Jewellery</option>
+              <option>Swarna Nidhi / Vriddhi Scheme</option>
+              <option>Old Gold Exchange Valuation</option>
+              <option>Custom Karigar Order</option>
+            </select>
+          </div>
+          <div class="f"><label for="vD">Preferred Date</label><input id="vD" type="date"></div>
+        </div>
+        <div class="f"><label for="vM">Notes</label><textarea id="vM" rows="3" placeholder="Tell us the designs, weight range or occasion..."></textarea></div>
+        <button class="btn btn-green" type="submit" style="width:100%">Confirm appointment</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ACCOUNT PORTAL -->
+  <section id="account" data-p="account">
+    <div class="wrap" id="accRoot"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <h4>Kalepalli Jewellers</h4>
+        <p>A 100-year heritage of BIS 916 hallmarked gold, certified diamonds, platinum and pure silver craftsmanship in Rajamahendravaram.</p>
+        <div class="fsoc">
+          <a href="#/visit" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="#/visit" aria-label="Phone"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.4 2.1L9.1 10.8a16 16 0 0 0 4.1 4.1l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="#/shop" data-f="gold">22K Gold Jewellery</a></li>
+          <li><a href="#/shop" data-f="diamond">Certified Diamonds</a></li>
+          <li><a href="#/shop" data-f="bridal">Bridal Sets</a></li>
+          <li><a href="#/shop" data-f="platinum">Pt950 Platinum</a></li>
+          <li><a href="#/shop" data-f="silver">925 Silver &amp; Pooja</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#/rates">Live Gold Rate &amp; Estimator</a></li>
+          <li><a href="#/schemes">Swarna Nidhi Scheme</a></li>
+          <li><a href="#/visit">Old Gold Exchange</a></li>
+          <li><a href="#/story">Our 100-Year Legacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Showroom</h4>
+        <ul>
+          <li>Main Road, Rajamahendravaram</li>
+          <li>Open Daily: 10:30 AM – 8:30 PM</li>
+          <li><a href="#/account">Customer &amp; Owner Portal</a></li>
+          <li><a href="#/visit">Book Appointment</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 Kalepalli Jewellers · Interactive Website Design Demo</span>
+      <span>BIS 916 HUID · IGI Certified · Transparent Billing</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mnav" aria-label="Mobile quick navigation">
+  <a href="#/home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#/shop"><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/></svg>Shop</a>
+  <a href="#/rates"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Rates</a>
+  <button id="mCart" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="mCc"></span>Bag</button>
+  <a href="#/account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Account</a>
+</nav>
+
+<!-- OVERLAY, DRAWERS, MODAL, SEARCH -->
+<div class="ov" id="ov"></div>
+
+<aside class="drawer" id="drawer" aria-label="Side panel">
+  <div class="dh"><h3 id="dTitle">Shopping Bag</h3><button class="x" id="dClose" aria-label="Close">×</button></div>
+  <div class="db" id="dBody"></div>
+  <div class="df" id="dFoot"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <button class="x mx" id="mClose" aria-label="Close">×</button>
+    <img id="mImg" src="" alt="">
+    <div class="mi" id="mInfo"></div>
+  </div>
+</div>
+
+<div class="search" id="searchBox" role="search">
+  <div class="wrap">
+    <input id="sInput" type="search" placeholder="Search necklaces, kadas, diamond chokers, platinum..." autocomplete="off">
+    <button class="x" id="sClose" aria-label="Close search">×</button>
+  </div>
+</div>
+
+<!-- FLOATING WHATSAPP & CONCIERGE BOT -->
+<a class="wa" href="#/visit" aria-label="Chat on WhatsApp" title="WhatsApp Showroom Concierge">
+  <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.8L.7 23l5.3-1.4A11.9 11.9 0 0 0 12 23.3h.1A11.9 11.9 0 0 0 20.5 3.5zM12 21.3a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.1.8.8-3-.3-.4A9.9 9.9 0 1 1 12 21.3zm5.4-7.4c-.3-.1-1.7-.9-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6 6 6 0 0 0 3.7.7 3.1 3.1 0 0 0 2.1-1.5 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<button class="botbtn" id="botOpen" aria-label="Ask Kala jewellery concierge">
+  <svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.5L19 9.7l-4.8 2.2L12 16.5l-2.2-4.6L5 9.7l4.8-2.2z"/><path d="M5 18l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>
+  <span>Ask Kala</span>
+</button>
+
+<section class="bot" id="bot" aria-label="Kala Jewellery Concierge">
+  <div class="bot-h">
+    <img src="./assets/logo.png" alt="Kalepalli Jewellers">
+    <div><b>Kala · Concierge</b><small>Showroom Assistant · Online</small></div>
+    <button class="x" id="botClose" aria-label="Close assistant">×</button>
+  </div>
+  <div class="bot-b" id="botMsgs"></div>
+  <form class="bot-f" id="botForm">
+    <input id="botIn" placeholder="Ask about gold rates, bridal sets, schemes..." autocomplete="off">
+    <button type="submit" aria-label="Send">→</button>
+  </form>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
