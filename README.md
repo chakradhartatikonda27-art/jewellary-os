@@ -1,4 +1,4 @@
-# kalepalli_jewellers
+# jewellary-os
 
 Jewellery OS by C&D Global — full-stack Jewellery Shop ERP, CRM, POS, Staff & Payroll Suite, and Customer Storefront.
 
