@@ -4,3 +4,4 @@ data/*.db-*
 data/uploads/
 .vercel
 .DS_Store
+.env*
