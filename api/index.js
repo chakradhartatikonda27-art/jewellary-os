@@ -8,13 +8,21 @@ module.exports = async (req, res) => {
     getDb();
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     let pathname = url.pathname;
-    const vpath = url.searchParams.get('__vpath');
-    if (vpath !== null) {
-      pathname = '/api/' + vpath.replace(/^\/+/, '');
+    const vpaths = url.searchParams.getAll('__vpath').filter(v => v && v !== '$1' && v !== 'index.js');
+    if (vpaths.length) {
+      pathname = '/api/' + vpaths.join('/').replace(/^\/+/, '');
       url.searchParams.delete('__vpath');
       const qs = url.searchParams.toString();
       req.url = pathname + (qs ? '?' + qs : '');
+    } else if (!pathname.startsWith('/api/') || pathname === '/api/index' || pathname === '/api/index.js') {
+      const m = req.headers['x-matched-path'] || req.headers['x-vercel-original-path'] || '';
+      if (m && m !== '/api/index' && m !== '/api/index.js') {
+        pathname = m.startsWith('/api') ? m : '/api' + (m.startsWith('/') ? m : '/' + m);
+      } else if (!pathname.startsWith('/api/') && pathname !== '/') {
+        pathname = '/api' + pathname;
+      }
     }
+    console.log('[API REQ]', req.method, 'orig=', req.url, 'resolved=', pathname, 'x-matched-path=', req.headers['x-matched-path'] || '');
     if (pathname === '/api/events') {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
       return res.end('{"ok":true,"sse":false}');
