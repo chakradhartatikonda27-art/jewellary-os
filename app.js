@@ -14,8 +14,8 @@ const CATEGORIES = [
   { id: 'gold', name: '22K Gold', img: './assets/temple-bangles.jpg' },
   { id: 'bridal', name: 'Bridal Sets', img: './assets/hero-kundan.jpg' },
   { id: 'diamond', name: 'Diamonds', img: './assets/diamond-choker.jpg' },
-  { id: 'platinum', name: 'Platinum', img: './assets/platinum-rings.svg' },
-  { id: 'silver', name: '925 Silver', img: './assets/silver-pooja.svg' }
+  { id: 'platinum', name: 'Platinum', img: './assets/platinum-rings.jpg' },
+  { id: 'silver', name: '925 Silver', img: './assets/silver-pooja.jpg' }
 ];
 
 const PRODUCTS = [
@@ -68,7 +68,7 @@ const PRODUCTS = [
     vaPct: 18,
     stonePrice: 42000,
     tag: 'PGI Certified',
-    img: './assets/platinum-rings.svg',
+    img: './assets/platinum-rings.jpg',
     desc: 'Satin-brushed interior comfort-fit Pt950 couple bands paired with a GIA-graded center solitaire.'
   },
   {
@@ -81,7 +81,7 @@ const PRODUCTS = [
     vaPct: 22,
     stonePrice: 0,
     tag: 'Heirloom Silver',
-    img: './assets/silver-pooja.svg',
+    img: './assets/silver-pooja.jpg',
     desc: 'Heavy-gauge hand-chased Kamakshi prabhavali oil lamp crafted for gruhapravesham and wedding gifting.'
   },
   {
@@ -125,7 +125,7 @@ const PRODUCTS = [
   },
   {
     id: 'kj-109',
-    name: 'Kalyani Silver Thali & Panchapatra',
+    name: 'Kalyani Silver Thali & Kalash Set',
     cat: 'silver',
     metal: 'S',
     metalLabel: '925 Hallmark Silver',
@@ -133,8 +133,8 @@ const PRODUCTS = [
     vaPct: 20,
     stonePrice: 0,
     tag: 'Gift Set',
-    img: './assets/silver-pooja.svg',
-    desc: 'Complete ceremonial thali ensemble presented in an emerald velvet keepsake box.'
+    img: './assets/silver-pooja.jpg',
+    desc: 'Complete ceremonial thali, kalash and panchapatra ensemble presented in an emerald velvet keepsake box.'
   },
   {
     id: 'kj-110',
@@ -146,8 +146,60 @@ const PRODUCTS = [
     vaPct: 18,
     stonePrice: 68000,
     tag: 'New Arrival',
-    img: './assets/platinum-rings.svg',
-    desc: 'Six-prong cathedral mount in pure Pt950 platinum showcasing an EF-VVS1 round brilliant diamond.'
+    img: './assets/platinum-rings.jpg',
+    desc: 'Four-prong cathedral mount in pure Pt950 platinum showcasing an EF-VVS1 round brilliant diamond.'
+  },
+  {
+    id: 'kj-111',
+    name: 'Aurelia Pt950 Beveled Link Bracelet',
+    cat: 'platinum',
+    metal: 'PT',
+    metalLabel: 'Pt950 Platinum',
+    weight: 28.5,
+    vaPct: 16,
+    stonePrice: 0,
+    tag: 'Men’s Platinum',
+    img: './assets/platinum-bracelet.jpg',
+    desc: 'Precision-milled beveled link Pt950 bracelet with concealed double-safety box clasp.'
+  },
+  {
+    id: 'kj-112',
+    name: 'Serene Pt950 Diamond Bar Pendant',
+    cat: 'platinum',
+    metal: 'PT',
+    metalLabel: 'Pt950 Platinum · 0.40 ct',
+    weight: 9.4,
+    vaPct: 18,
+    stonePrice: 54000,
+    tag: 'PGI Certified',
+    img: './assets/platinum-bracelet.jpg',
+    desc: 'Channel-set natural EF-VVS diamonds suspended on an 18-inch Pt950 wheat chain.'
+  },
+  {
+    id: 'kj-113',
+    name: 'Godavari 925 Bridal Ghungroo Payal',
+    cat: 'silver',
+    metal: 'S',
+    metalLabel: '925 Sterling Silver',
+    weight: 145.0,
+    vaPct: 24,
+    stonePrice: 0,
+    tag: 'Bridal Silver',
+    img: './assets/silver-payal.jpg',
+    desc: 'Hand-braided bridal anklets finished with soft-chiming traditional ghungroo bells.'
+  },
+  {
+    id: 'kj-114',
+    name: 'Nakshatra Antique 925 Silver Cuff',
+    cat: 'silver',
+    metal: 'S',
+    metalLabel: '925 Oxidised Silver',
+    weight: 78.0,
+    vaPct: 22,
+    stonePrice: 3200,
+    tag: 'Artisan Silver',
+    img: './assets/silver-payal.jpg',
+    desc: 'Repoussé antique silver cuff bangle crafted in-house for festive and everyday heirloom wear.'
   }
 ];
 
@@ -163,8 +215,8 @@ const IG_POSTS = [
   { img: './assets/diamond-choker.jpg', alt: 'Certified diamond choker set' },
   { img: './assets/temple-bangles.jpg', alt: 'Antique 22K temple kadas' },
   { img: './assets/karigar-story.jpg', alt: 'Master karigar bench work' },
-  { img: './assets/platinum-rings.svg', alt: 'Pt950 couple bands' },
-  { img: './assets/silver-pooja.svg', alt: '925 silver Nakshi pooja lamp' }
+  { img: './assets/platinum-rings.jpg', alt: 'Pt950 couple bands & solitaire' },
+  { img: './assets/silver-pooja.jpg', alt: '925 silver Nakshi pooja set' }
 ];
 
 const PAGES = {
@@ -352,7 +404,7 @@ function renderProducts() {
     list = list.filter(p => (p.name + ' ' + p.cat + ' ' + p.metalLabel + ' ' + p.tag + ' ' + p.desc).toLowerCase().includes(q));
   }
   const onHome = state.route === 'home' && !state.query;
-  const shown = onHome ? list.slice(0, 8) : list;
+  const shown = onHome ? list.slice(0, 12) : list;
   $('#viewAll').hidden = !onHome;
 
   if (!shown.length) {
